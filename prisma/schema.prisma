@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  favicon   String?
+  folder    String?  @default("General")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HistoryEntry {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  favicon   String?
+  visitedAt DateTime @default(now())
+}
+
+model BrowserSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model Password {
+  id        String   @id @default(cuid())
+  site      String
+  username  String
+  password  String   // encrypted
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  content   String
+  url       String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ReadingListItem {
+  id        String   @id @default(cuid())
+  title     String
+  url       String
+  read      Boolean  @default(false)
+  addedAt   DateTime @default(now())
+}
+
+model SitePermission {
+  id                  String   @id @default(cuid())
+  domain              String   @unique
+  trackersBlocked     Boolean  @default(true)
+  cookiesBlocked      Boolean  @default(true)
+  adsBlocked          Boolean  @default(true)
+  fingerprintProtected Boolean @default(true)
+  proxyEnabled        Boolean  @default(false)
+  lastVisited         DateTime @default(now())
+}
+
+model CustomQuickLink {
+  id    String @id @default(cuid())
+  name  String
+  url   String
+  color String
+  order Int    @default(0)
+}
+
+model TabGroup {
+  id        String  @id @default(cuid())
+  name      String
+  color     String
+  collapsed Boolean @default(false)
+  order     Int     @default(0)
+}
+
+model AppSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
